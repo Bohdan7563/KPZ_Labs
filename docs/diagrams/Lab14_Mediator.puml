@@ -1,0 +1,24 @@
+@startuml
+interface Mediator {
+  + void notify(Component sender, String event)
+}
+abstract class Component {
+  # Mediator mediator
+  + Component(Mediator mediator)
+}
+class SessionSelect extends Component
+class SeatMap extends Component
+class GlassesToggle extends Component
+class PayButton extends Component
+class OrderFormMediator implements Mediator {
+  + void notify(Component sender, String event)
+}
+
+Component o--> Mediator : mediator
+OrderFormMediator --> SessionSelect
+OrderFormMediator --> SeatMap
+OrderFormMediator --> GlassesToggle
+OrderFormMediator --> PayButton
+note right of OrderFormMediator : Mediator
+note bottom of Component : Colleague
+@enduml

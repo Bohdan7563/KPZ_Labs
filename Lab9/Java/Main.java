@@ -1,190 +1,201 @@
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.ArrayList; // Підключаємо реалізацію динамічного списку
+import java.util.HashSet; // Підключаємо множину з унікальними елементами
+import java.util.List; // Підключаємо інтерфейс списку
+import java.util.Set; // Підключаємо інтерфейс множини
 
-public class Main {
-    public static void main(String[] args) {
-        System.out.println("=== ЛАБОРАТОРНА РОБОТА №9: ПОРОДЖУВАЛЬНІ ШАБЛОНИ ===\n");
-        task1Singleton();
-        System.out.println("\n--------------------------------------------------\n");
-        task2Prototype();
-        System.out.println("\n--------------------------------------------------\n");
-        task3ObjectPool();
-    }
+public class Main { // Оголошуємо головний клас програми
+
+    public static void main(String[] args) { // Точка входу в програму
+        System.out.println("=== ЛАБОРАТОРНА РОБОТА №9: ПОРОДЖУВАЛЬНІ ШАБЛОНИ ===\n"); // Виводимо заголовок
+        task1Singleton(); // Запускаємо перше завдання
+        System.out.println("\n--------------------------------------------------\n"); // Виводимо розділювач
+        task2Prototype(); // Запускаємо друге завдання
+        System.out.println("\n--------------------------------------------------\n"); // Виводимо розділювач
+        task3ObjectPool(); // Запускаємо третє завдання
+    } // Завершуємо головний метод
 
     // =========================================================================
     // ЗАВДАННЯ 1: SINGLETON (Система продажу квитків)
     // Проблема: Каси та сайт мають бачити однаковий стан проданих місць. Якщо
     // створити два екземпляри системи, вони продадуть одне й те саме місце двічі.
     // =========================================================================
-    static void task1Singleton() {
-        System.out.println("--- Завдання 1: Singleton (Система продажу квитків) ---");
-        
-        // Імітуємо касу 1 та касу 2. Вони звертаються до системи.
-        TicketSalesSystem terminal1 = TicketSalesSystem.getInstance();
-        TicketSalesSystem terminal2 = TicketSalesSystem.getInstance();
+    static void task1Singleton() { // Оголошуємо метод демонстрації Singleton
+        System.out.println("--- Завдання 1: Singleton (Система продажу квитків) ---"); // Виводимо назву завдання
 
-        System.out.println("[10:00:00] [Каса 1] Спроба продати квиток на місце 12A: " + terminal1.buyTicket("Session-1", "12A"));
-        System.out.println("[10:00:05] [Каса 2] Спроба продати квиток на місце 12A: " + terminal2.buyTicket("Session-1", "12A"));
-        
-        System.out.println("Чи це один і той самий екземпляр? " + (terminal1 == terminal2));
-    }
+        // Імітуємо касу 1 та касу 2. Вони звертаються до системи.
+        TicketSalesSystem terminal1 = TicketSalesSystem.getInstance(); // Отримуємо спільний екземпляр системи
+        TicketSalesSystem terminal2 = TicketSalesSystem.getInstance(); // Повторно отримуємо той самий екземпляр
+
+        System.out.println("[10:00:00] [Каса 1] Спроба продати квиток на місце 12A: " + terminal1.buyTicket("Session-1", "12A")); // Виконуємо перший продаж
+        System.out.println("[10:00:05] [Каса 2] Спроба продати квиток на місце 12A: " + terminal2.buyTicket("Session-1", "12A")); // Перевіряємо повторний продаж
+
+        System.out.println("Чи це один і той самий екземпляр? " + (terminal1 == terminal2)); // Порівнюємо посилання на об'єкти
+    } // Завершуємо метод Singleton
 
     // =========================================================================
     // ЗАВДАННЯ 2: PROTOTYPE (Клонування сеансу)
-    // Проблема: Створення сеансу вимагає підвантаження реклами, налаштувань зали 
+    // Проблема: Створення сеансу вимагає підвантаження реклами, налаштувань зали
     // тощо. Це довго. Треба мати шаблон і робити його копії (клонування).
     // =========================================================================
-    static void task2Prototype() {
-        System.out.println("--- Завдання 2: Prototype (Клонування сеансу) ---");
-        
-        System.out.println("[11:00:00] [Система] Завантаження еталонного сеансу...");
-        AdBlock adBlock = new AdBlock("Реклама Кока-Кола");
-        CinemaSession template = new CinemaSession("Аватар 2", "Зал 1 (3D)", "10:00", adBlock);
+    static void task2Prototype() { // Оголошуємо метод демонстрації Prototype
+        System.out.println("--- Завдання 2: Prototype (Клонування сеансу) ---"); // Виводимо назву завдання
 
-        System.out.println("[11:00:02] [Система] Створення сеансу на 14:00 з еталона (швидке клонування)...");
-        CinemaSession clonedSession = template.clone();
-        clonedSession.dateTime = "14:00";
+        System.out.println("[11:00:00] [Система] Завантаження еталонного сеансу..."); // Повідомляємо про створення шаблону
+        AdBlock adBlock = new AdBlock("Реклама Кока-Кола"); // Створюємо об'єкт рекламного блоку
+        CinemaSession template = new CinemaSession("Аватар 2", "Зал 1 (3D)", "10:00", adBlock); // Створюємо початковий сеанс
 
-        System.out.println("[11:00:03] [Система] Зміна реклами тільки в новому сеансі...");
-        clonedSession.adBlock.content = "Реклама Pepsi";
+        System.out.println("[11:00:02] [Система] Створення сеансу на 14:00 з еталона (швидке клонування)..."); // Повідомляємо про клонування
+        CinemaSession clonedSession = template.clone(); // Створюємо копію початкового сеансу
+        clonedSession.dateTime = "14:00"; // Змінюємо час нового сеансу
 
-        System.out.println("Оригінальний сеанс (10:00): " + template);
-        System.out.println("Клонований сеанс (14:00): " + clonedSession);
-    }
+        System.out.println("[11:00:03] [Система] Зміна реклами тільки в новому сеансі..."); // Повідомляємо про зміну реклами
+        clonedSession.adBlock.content = "Реклама Pepsi"; // Змінюємо рекламний блок копії
+
+        System.out.println("Оригінальний сеанс (10:00): " + template); // Виводимо початковий сеанс
+        System.out.println("Клонований сеанс (14:00): " + clonedSession); // Виводимо клонований сеанс
+    } // Завершуємо метод Prototype
 
     // =========================================================================
     // ЗАВДАННЯ 3: OBJECT POOL (Пул 3D-окулярів)
-    // Проблема: У кінотеатрі є обмежена кількість окулярів (наприклад, 3). 
+    // Проблема: У кінотеатрі є обмежена кількість окулярів (наприклад, 3).
     // Видавати нові кожного разу дорого. Треба видавати, а потім повертати в пул.
     // =========================================================================
-    static void task3ObjectPool() {
-        System.out.println("--- Завдання 3: Object Pool (Пул 3D-окулярів) ---");
-        
-        GlassesPool pool = new GlassesPool(3); // Всього 3 окуляри в наявності
+    static void task3ObjectPool() { // Оголошуємо метод демонстрації Object Pool
+        System.out.println("--- Завдання 3: Object Pool (Пул 3D-окулярів) ---"); // Виводимо назву завдання
 
-        System.out.println("[12:00:00] [Глядач 1] Бере окуляри: " + pool.acquire());
-        System.out.println("[12:00:10] [Глядач 2] Бере окуляри: " + pool.acquire());
-        System.out.println("[12:00:20] [Глядач 3] Бере окуляри: " + pool.acquire());
-        
+        GlassesPool pool = new GlassesPool(3); // Створюємо пул із трьох окулярів
+
+        System.out.println("[12:00:00] [Глядач 1] Бере окуляри: " + pool.acquire()); // Отримуємо перші окуляри з пулу
+        System.out.println("[12:00:10] [Глядач 2] Бере окуляри: " + pool.acquire()); // Отримуємо другі окуляри з пулу
+        System.out.println("[12:00:20] [Глядач 3] Бере окуляри: " + pool.acquire()); // Отримуємо треті окуляри з пулу
+
         // Намагаємось взяти 4-ті окуляри
-        System.out.println("[12:00:30] [Глядач 4] Бере окуляри: " + pool.acquire());
+        System.out.println("[12:00:30] [Глядач 4] Бере окуляри: " + pool.acquire()); // Перевіряємо поведінку порожнього пулу
 
-        System.out.println("[12:30:00] [Глядач 1] Повертає окуляри...");
-        pool.release(new Glasses3D(1));
+        System.out.println("[12:30:00] [Глядач 1] Повертає окуляри..."); // Повідомляємо про повернення окулярів
+        pool.release(new Glasses3D(1)); // Повертаємо окуляри з ідентифікатором 1
 
-        System.out.println("[12:30:05] [Глядач 4] Бере окуляри (ті, що повернули): " + pool.acquire());
-    }
-}
+        System.out.println("[12:30:05] [Глядач 4] Бере окуляри (ті, що повернули): " + pool.acquire()); // Повторно отримуємо звільнені окуляри
+    } // Завершуємо метод Object Pool
+} // Завершуємо головний клас
+
 
 // ==========================================
 // КЛАСИ ДЛЯ ЗАВДАННЯ 1
 // ==========================================
-class TicketSalesSystem {
-    private static TicketSalesSystem instance;
-    private final Set<String> soldSeats;
 
-    private TicketSalesSystem() {
-        soldSeats = new HashSet<>();
-        System.out.println("[09:59:59] [Система] Центральна система продажу квитків ініціалізована.");
-    }
+class TicketSalesSystem { // Оголошуємо клас системи продажу квитків
+    private static TicketSalesSystem instance; // Зберігаємо єдиний екземпляр класу
+    private final Set<String> soldSeats; // Зберігаємо множину проданих місць
 
-    public static TicketSalesSystem getInstance() {
-        if (instance == null) {
-            instance = new TicketSalesSystem();
-        }
-        return instance;
-    }
+    private TicketSalesSystem() { // Закриваємо доступ до зовнішнього створення об'єктів
+        soldSeats = new HashSet<>(); // Створюємо порожню множину проданих місць
+        System.out.println("[09:59:59] [Система] Центральна система продажу квитків ініціалізована."); // Виводимо повідомлення про ініціалізацію
+    } // Завершуємо конструктор
 
-    public boolean buyTicket(String session, String seat) {
-        String key = session + "-" + seat;
-        if (soldSeats.contains(key)) return false;
-        soldSeats.add(key);
-        return true;
-    }
-}
+    public static TicketSalesSystem getInstance() { // Оголошуємо статичний метод отримання екземпляра
+        if (instance == null) { // Перевіряємо, чи екземпляр ще не створений
+            instance = new TicketSalesSystem(); // Створюємо єдиний екземпляр класу
+        } // Завершуємо перевірку
+        return instance; // Повертаємо спільний екземпляр
+    } // Завершуємо метод отримання екземпляра
+
+    public boolean buyTicket(String session, String seat) { // Оголошуємо метод продажу квитка
+        String key = session + "-" + seat; // Формуємо унікальний ключ місця
+        if (soldSeats.contains(key)) return false; // Перевіряємо, чи місце вже продане
+        soldSeats.add(key); // Додаємо місце до множини проданих
+        return true; // Повертаємо результат успішного продажу
+    } // Завершуємо метод продажу
+} // Завершуємо клас системи продажу
+
 
 // ==========================================
 // КЛАСИ ДЛЯ ЗАВДАННЯ 2
 // ==========================================
-class AdBlock implements Cloneable {
-    public String content;
-    public AdBlock(String content) { this.content = content; }
-    
-    @Override
-    public AdBlock clone() {
-        try { return (AdBlock) super.clone(); } 
-        catch (CloneNotSupportedException e) { return null; }
-    }
-}
 
-class CinemaSession implements Cloneable {
-    public String movieTitle;
-    public String hall;
-    public String dateTime;
-    public AdBlock adBlock;
+class AdBlock implements Cloneable { // Оголошуємо клас реклами з підтримкою клонування
+    public String content; // Зберігаємо текст рекламного блоку
 
-    public CinemaSession(String movieTitle, String hall, String dateTime, AdBlock adBlock) {
-        this.movieTitle = movieTitle;
-        this.hall = hall;
-        this.dateTime = dateTime;
-        this.adBlock = adBlock;
-    }
+    public AdBlock(String content) { this.content = content; } // Ініціалізуємо текст реклами
 
-    @Override
-    public CinemaSession clone() {
-        try {
-            CinemaSession cloned = (CinemaSession) super.clone();
+    @Override // Позначаємо перевизначення методу
+    public AdBlock clone() { // Оголошуємо метод клонування рекламного блоку
+        try { return (AdBlock) super.clone(); } // Створюємо поверхневу копію об'єкта
+        catch (CloneNotSupportedException e) { return null; } // Обробляємо помилку клонування
+    } // Завершуємо метод clone
+} // Завершуємо клас рекламного блоку
+
+class CinemaSession implements Cloneable { // Оголошуємо клас кінематографічного сеансу з підтримкою клонування
+    public String movieTitle; // Зберігаємо назву фільму
+    public String hall; // Зберігаємо назву кінозалу
+    public String dateTime; // Зберігаємо час сеансу
+    public AdBlock adBlock; // Зберігаємо посилання на рекламний блок
+
+    public CinemaSession(String movieTitle, String hall, String dateTime, AdBlock adBlock) { // Оголошуємо конструктор сеансу
+        this.movieTitle = movieTitle; // Записуємо назву фільму
+        this.hall = hall; // Записуємо назву залу
+        this.dateTime = dateTime; // Записуємо час сеансу
+        this.adBlock = adBlock; // Прив'язуємо рекламний блок
+    } // Завершуємо конструктор
+
+    @Override // Позначаємо перевизначення методу
+    public CinemaSession clone() { // Оголошуємо метод клонування сеансу
+        try { // Починаємо блок обробки можливого винятку
+            CinemaSession cloned = (CinemaSession) super.clone(); // Створюємо поверхневу копію сеансу
             // Глибоке клонування (deep copy), щоб зміна реклами не ламала оригінал
-            cloned.adBlock = this.adBlock.clone(); 
-            return cloned;
-        } catch (CloneNotSupportedException e) { return null; }
-    }
+            cloned.adBlock = this.adBlock.clone(); // Створюємо окрему копію рекламного блоку
+            return cloned; // Повертаємо повністю клонований сеанс
+        } catch (CloneNotSupportedException e) { return null; } // Обробляємо помилку клонування
+    } // Завершуємо метод clone
 
-    @Override
-    public String toString() {
-        return "Сеанс [" + movieTitle + " о " + dateTime + ", Реклама: " + adBlock.content + "]";
-    }
-}
+    @Override // Позначаємо перевизначення методу
+    public String toString() { // Оголошуємо метод текстового представлення об'єкта
+        return "Сеанс [" + movieTitle + " о " + dateTime + ", Реклама: " + adBlock.content + "]"; // Формуємо рядок із даними сеансу
+    } // Завершуємо метод toString
+} // Завершуємо клас сеансу
+
 
 // ==========================================
 // КЛАСИ ДЛЯ ЗАВДАННЯ 3
 // ==========================================
-class Glasses3D {
-    public int id;
-    public boolean isClean;
 
-    public Glasses3D(int id) { this.id = id; this.isClean = true; }
-    public void reset() { this.isClean = true; }
-    @Override public String toString() { return "Окуляри №" + id; }
-}
+class Glasses3D { // Оголошуємо клас 3D-окулярів
+    public int id; // Зберігаємо унікальний номер окулярів
+    public boolean isClean; // Зберігаємо стан чистоти окулярів
 
-class GlassesPool {
-    private final List<Glasses3D> available = new ArrayList<>();
-    private final List<Glasses3D> inUse = new ArrayList<>();
+    public Glasses3D(int id) { this.id = id; this.isClean = true; } // Ініціалізуємо номер і стан окулярів
 
-    public GlassesPool(int initialSize) {
-        for (int i = 1; i <= initialSize; i++) {
-            available.add(new Glasses3D(i));
-        }
-    }
+    public void reset() { this.isClean = true; } // Відновлюємо стан чистоти окулярів
 
-    public Glasses3D acquire() {
-        if (available.isEmpty()) {
-            System.out.println("[POOL] Немає вільних окуляpів! Всі в роботі.");
-            return null;
-        }
-        Glasses3D glasses = available.removeFirst();
-        inUse.add(glasses);
-        return glasses;
-    }
+    @Override // Позначаємо перевизначення методу
+    public String toString() { return "Окуляри №" + id; } // Повертаємо текстове представлення окулярів
+} // Завершуємо клас 3D-окулярів
 
-    public void release(Glasses3D glasses) {
-        if (glasses != null && inUse.contains(glasses)) {
+class GlassesPool { // Оголошуємо клас пулу окулярів
+    private final List<Glasses3D> available = new ArrayList<>(); // Створюємо список вільних окулярів
+    private final List<Glasses3D> inUse = new ArrayList<>(); // Створюємо список виданих окулярів
+
+    public GlassesPool(int initialSize) { // Оголошуємо конструктор пулу
+        for (int i = 1; i <= initialSize; i++) { // Перебираємо кількість початкових окулярів
+            available.add(new Glasses3D(i)); // Створюємо окуляри та додаємо їх до пулу
+        } // Завершуємо цикл
+    } // Завершуємо конструктор
+
+    public Glasses3D acquire() { // Оголошуємо метод отримання окулярів
+        if (available.isEmpty()) { // Перевіряємо, чи є вільні окуляри
+            System.out.println("[POOL] Немає вільних окуляpів! Всі в роботі."); // Повідомляємо про порожній пул
+            return null; // Повертаємо null, якщо вільних окулярів немає
+        } // Завершуємо перевірку
+        Glasses3D glasses = available.removeFirst(); // Забираємо перший елемент зі списку вільних
+        inUse.add(glasses); // Переміщуємо окуляри до списку виданих
+        return glasses; // Повертаємо отримані окуляри
+    } // Завершуємо метод отримання
+
+    public void release(Glasses3D glasses) { // Оголошуємо метод повернення окулярів
+        if (glasses != null && inUse.contains(glasses)) { // Перевіряємо об'єкт і його наявність серед виданих
             glasses.reset(); // Дезінфекція/очищення
-            inUse.remove(glasses);
-            available.add(glasses);
-        }
-    }
-}
+            inUse.remove(glasses); // Видаляємо окуляри зі списку виданих
+            available.add(glasses); // Повертаємо окуляри до списку вільних
+        } // Завершуємо перевірку
+    } // Завершуємо метод повернення
+} // Завершуємо клас пулу

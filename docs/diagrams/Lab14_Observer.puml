@@ -1,0 +1,24 @@
+@startuml
+interface Observer {
+  + void update(String event)
+}
+interface Subject {
+  + void attach(Observer o)
+  + void detach(Observer o)
+  + void notifyObservers(String event)
+}
+class Website implements Observer
+class MobileApp implements Observer
+class Viewer implements Observer
+class MovieSession implements Subject {
+  - List<Observer> observers
+  + void changeSession(String event)
+}
+
+Subject o--> Observer : notifies
+MovieSession --> Website
+MovieSession --> MobileApp
+MovieSession --> Viewer
+note right of MovieSession : Concrete Subject
+note right of Observer : Observer Interface
+@enduml

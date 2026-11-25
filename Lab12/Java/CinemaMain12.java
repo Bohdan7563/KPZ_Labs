@@ -3,305 +3,251 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@SuppressWarnings("all")
-public class CinemaMain12 {
-    public static void main(String[] args) {
-        System.out.println("=== ЛАБОРАТОРНА РОБОТА №12 (Варіант 4: Кінотеатр) ===\n");
-        task1Composite();
-        System.out.println("\n--------------------------------------------------\n");
-        task2Flyweight();
-        System.out.println("\n--------------------------------------------------\n");
-        task3Bridge();
-    }
+public class CinemaMain12 { // Головний клас
+
+    public static void main(String[] args) { // Точка входу
+        System.out.println("=== ЛАБОРАТОРНА РОБОТА №12 (Structural Patterns) ===\n"); // Заголовок
+        task1Composite(); // Виклик 1-го завдання
+        System.out.println("\n--------------------------------------------------\n"); // Розділювач
+        task2Flyweight(); // Виклик 2-го завдання
+        System.out.println("\n--------------------------------------------------\n"); // Розділювач
+        task3Bridge(); // Виклик 3-го завдання
+    } // Кінець main
 
     // =========================================================================
-    // ЗАВДАННЯ 1: COMPOSITE (Програма кінофестивалю)
+    // ЗАВДАННЯ 1: COMPOSITE
     // =========================================================================
-    static void task1Composite() {
-        System.out.println("--- Завдання 1: Composite (Програма кінофестивалю) ---");
-        
-        // Створюємо фільми (Leaf)
-        Film film1 = new Film("Дюна", 150);
-        Film film2 = new Film("Аватар", 160);
-        Film short1 = new Film("Короткометражка 1", 15);
-        Film short2 = new Film("Короткометражка 2", 20);
-        Film film3 = new Film("Оппенгеймер", 180);
+    static void task1Composite() { // Метод 1-го завдання
+        System.out.println("--- Завдання 1: Composite ---"); // Заголовок
 
-        // Створюємо збірку короткометражок (Composite)
-        ProgramGroup shortCollection = new ProgramGroup("Збірка короткометражок");
-        shortCollection.add(short1);
-        shortCollection.add(short2);
+        // Створюємо "Листя" (кінцеві об'єкти)
+        Film film1 = new Film("Дюна", 150); // Фільм 1
+        Film short1 = new Film("Короткометражка 1", 15); // Фільм 2
+        Film short2 = new Film("Короткометражка 2", 20); // Фільм 3
 
-        // Створюємо показ (Composite)
-        ProgramGroup screening1 = new ProgramGroup("Показ 1 (Ранковий)");
-        screening1.add(film1);
-        screening1.add(shortCollection); // Вкладеність
+        // Створюємо "Гілку" (контейнер)
+        ProgramGroup shortCollection = new ProgramGroup("Збірка"); // Група
+        shortCollection.add(short1); // Додаємо фільм
+        shortCollection.add(short2); // Додаємо фільм
 
-        // Створюємо блок (Composite)
-        ProgramGroup block1 = new ProgramGroup("Блок 'Фантастика'");
-        block1.add(screening1);
-        block1.add(film2);
+        // Створюємо корінь дерева
+        ProgramGroup festival = new ProgramGroup("Фестиваль"); // Корінь
+        festival.add(film1); // Додаємо листя
+        festival.add(shortCollection); // Додаємо гілку (вкладеність)
 
-        ProgramGroup block2 = new ProgramGroup("Блок 'Драма'");
-        block2.add(film3);
-
-        // Створюємо фестиваль (Composite)
-        ProgramGroup festival = new ProgramGroup("Кінофестиваль 'Кадр 2026'");
-        festival.add(block1);
-        festival.add(block2);
-
-        System.out.println("[10:00:00] [Фестиваль] Структура програми сформована:");
-        festival.display("  ");
-
-        System.out.println("\n[10:01:00] [Розклад] Загальна тривалість ФЕСТИВАЛЮ: " + festival.getDuration() + " хв.");
-        System.out.println("[10:01:05] [Розклад] Кількість фільмів на ФЕСТИВАЛІ: " + festival.getFilmCount());
-        
-        System.out.println("\n[10:02:00] [Розклад] Тривалість БЛОКУ 'Фантастика': " + block1.getDuration() + " хв.");
-    }
+        // Виклик рекурсії (автоматично сумує все)
+        System.out.println("[10:01:00] [Розклад] Фільм: " + film1.getTitle()); // Вивід назви
+        System.out.println("[10:01:00] [Розклад] Група: " + shortCollection.getName()); // Вивід назви групи
+        System.out.println("[10:01:00] [Розклад] Кількість фільмів: " + festival.getFilmCount()); // Вивід кількості
+        System.out.println("[10:01:00] [Розклад] Загальна тривалість: " + festival.getDuration() + " хв."); // Вивід
+    } // Кінець методу
 
     // =========================================================================
-    // ЗАВДАННЯ 2: FLYWEIGHT (Схема місць)
+    // ЗАВДАННЯ 2: FLYWEIGHT
     // =========================================================================
-    static void task2Flyweight() {
-        System.out.println("--- Завдання 2: Flyweight (Схема місць) ---");
-        
-        SeatCategoryFactory factory = new SeatCategoryFactory();
-        List<Seat> allSeats = new ArrayList<>();
-        
-        System.out.println("[11:00:00] [Система] Генерація квитків для 200 сеансів по 150 місць...");
-        
-        // Імітуємо створення 200 сеансів по 150 місць
-        for (int session = 0; session < 200; session++) {
-            for (int i = 0; i < 150; i++) {
-                String categoryName;
-                if (i < 100) categoryName = "Standard";
-                else if (i < 130) categoryName = "Comfort";
-                else categoryName = "VIP";
-                
-                // Отримуємо категорію з фабрики (вона створюється лише 1 раз)
-                SeatCategory category = factory.getCategory(categoryName);
-                allSeats.add(new Seat(1, i + 1, false, category));
-            }
-        }
+    static void task2Flyweight() { // Метод 2-го завдання
+        System.out.println("--- Завдання 2: Flyweight ---"); // Заголовок
 
-        System.out.println("[11:00:05] [Система] Створено об'єктів місць (Seat): " + allSeats.size());
-        System.out.println("[11:00:06] [Система] Створено об'єктів категорій (SeatCategory): " + factory.getCategoryCount() + " (має бути 3)");
+        SeatCategoryFactory factory = new SeatCategoryFactory(); // Фабрика
+        List<Seat> allSeats = new ArrayList<>(); // Список місць
 
-        // Демонстрація, що два VIP-місця з різних сеансів посилаються на один об'єкт
-        Seat vip1 = allSeats.stream().filter(s -> s.getCategory().getName().equals("VIP")).findFirst().get();
-        Seat vip2 = allSeats.stream().filter(s -> s.getCategory().getName().equals("VIP")).skip(1).findFirst().get();
+        for (int i = 0; i < 150; i++) { // Цикл створення
+            String categoryName = (i < 130) ? "Standard" : "VIP"; // Вибір категорії
 
-        System.out.println("\n[11:01:00] [Перевірка] VIP-місце з сеансу 1: " + vip1);
-        System.out.println("[11:01:01] [Перевірка] VIP-місце з сеансу 2: " + vip2);
-        System.out.println("[11:01:02] [Перевірка] Чи це один і той самий об'єкт категорії? " + (vip1.getCategory() == vip2.getCategory()));
-    }
+            // Беремо з кешу (не створюємо new!)
+            SeatCategory sharedCategory = factory.getCategory(categoryName); // Отримання легковаговика
+
+            // Створюємо контекст (місце)
+            allSeats.add(new Seat(1, i + 1, false, sharedCategory)); // Додаємо в список
+        } // Кінець циклу
+
+        System.out.println("[11:00:06] [Система] Створено місць: " + allSeats.size()); // Вивід місць
+        System.out.println("[11:00:06] [Система] Створено категорій: " + factory.getCategoryCount()); // Вивід категорій
+
+        // Беремо два перші VIP-місця
+        Seat vip1 = allSeats.stream()
+                .filter(s -> s.getCategory().getName().equals("VIP"))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("VIP-місця не знайдено")); // Місце 1
+
+        Seat vip2 = allSeats.stream()
+                .filter(s -> s.getCategory().getName().equals("VIP"))
+                .skip(1)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("Друге VIP-місце не знайдено")); // Місце 2
+
+        // Перевірка посилань (==)
+        System.out.println("Чи один це об'єкт в пам'яті? " + (vip1.getCategory() == vip2.getCategory())); // Вивід
+        System.out.println("Перше VIP-місце: ряд " + vip1.getRow() + ", місце " + vip1.getNumber()); // Дані місця
+        System.out.println("Ціна VIP-категорії: " + vip1.getCategory().getPrice()); // Ціна категорії
+        System.out.println("Чи продане перше VIP-місце? " + vip1.isSold()); // Статус продажу
+    } // Кінець методу
 
     // =========================================================================
-    // ЗАВДАННЯ 3: BRIDGE (Реклама перед сеансом)
+    // ЗАВДАННЯ 3: BRIDGE
     // =========================================================================
-    static void task3Bridge() {
-        System.out.println("--- Завдання 3: Bridge (Реклама) ---");
-        
-        // Створюємо носії (Implementor)
-        AdMedium hallScreen = new HallScreen();
-        AdMedium lobbyScreens = new LobbyScreens();
-        AdMedium mobileApp = new MobileApp();
-        AdMedium ledFacade = new LedFacade(); // Додано новий носій (вимога)
+    static void task3Bridge() { // Метод 3-го завдання
+        System.out.println("--- Завдання 3: Bridge ---"); // Заголовок
 
-        // Створюємо види реклами (Abstraction) і комбінуємо з носіями
-        Ad trailerForHall = new TrailerAd("Трейлер 'Дюна 2'", hallScreen);
-        Ad trailerForLobby = new TrailerAd("Трейлер 'Дюна 2'", lobbyScreens);
-        Ad socialForMobile = new SocialAd("Соціальна реклама: Безпека на дорозі", mobileApp);
-        Ad partnerForLed = new PartnerAd("Реклама партнера: Coca-Cola", ledFacade);
+        // Технічна частина (де показуємо)
+        AdMedium hallScreen = new HallScreen(); // Екран
+        AdMedium mobileApp = new MobileApp();   // Додаток
 
-        System.out.println("[12:00:00] [Реклама] Показ трейлера на екрані зали:");
-        trailerForHall.play();
+        // Бізнес-частина (що показуємо)
+        Ad trailer = new TrailerAd("Трейлер Дюни", hallScreen); // Трейлер
+        Ad social = new SocialAd("Соціальна реклама", mobileApp); // Соц. реклама
 
-        System.out.println("\n[12:01:00] [Реклама] Показ трейлера на екранах у фоє:");
-        trailerForLobby.play();
+        System.out.println("[12:00:00] [Реклама] Показ трейлера:"); // Лог
+        trailer.play(); // Делегування
 
-        System.out.println("\n[12:02:00] [Реклама] Показ соціальної реклами в мобільному застосунку:");
-        socialForMobile.play();
+        System.out.println("\n[12:02:00] [Реклама] Показ соц. реклами:"); // Лог
+        social.play(); // Делегування
+    } // Кінець методу
+} // Кінець класу
 
-        System.out.println("\n[12:03:00] [Реклама] Показ реклами партнера на світлодіодному фасаді:");
-        partnerForLed.play();
-    }
-}
 
 // =========================================================================
 // КЛАСИ ДЛЯ ЗАВДАННЯ 1 (Composite)
 // =========================================================================
-@SuppressWarnings("all")
-interface FestivalComponent {
-    int getDuration();
-    int getFilmCount();
-    void display(String prefix);
+
+interface FestivalComponent { // Інтерфейс (Component)
+    int getDuration(); // Отримати тривалість
+    int getFilmCount(); // Отримати кількість фільмів
 }
 
-@SuppressWarnings("all")
-class Film implements FestivalComponent {
-    private final String title;
-    private final int duration;
+record Film(String title, int duration) implements FestivalComponent { // Клас-лист (Leaf)
 
-    public Film(String title, int duration) {
-        this.title = title;
-        this.duration = duration;
-    }
+    public String getTitle() { return title; } // Повертає назву фільму
 
-    @Override public int getDuration() { return duration; }
-    @Override public int getFilmCount() { return 1; }
-    @Override public void display(String prefix) {
-        System.out.println(prefix + "- [Фільм] " + title + " (" + duration + " хв)");
-    }
-}
+    @Override // Перевизначення
+    public int getDuration() { return duration; } // Повертає тривалість
 
-@SuppressWarnings("all")
-class ProgramGroup implements FestivalComponent {
-    private final String name;
-    private final List<FestivalComponent> children = new ArrayList<>();
+    @Override // Перевизначення
+    public int getFilmCount() { return 1; } // Кількість = 1
+} // Кінець класу
 
-    public ProgramGroup(String name) {
-        this.name = name;
-    }
+class ProgramGroup implements FestivalComponent { // Клас-контейнер (Composite)
+    private final String name; // Назва
+    private final List<FestivalComponent> children = new ArrayList<>(); // Список дітей
 
-    public void add(FestivalComponent component) {
-        children.add(component);
-    }
+    public ProgramGroup(String name) { // Конструктор
+        this.name = name; // Ініціалізація
+    } // Кінець конструктора
 
-    @Override
-    public int getDuration() {
-        int total = 0;
-        for (FestivalComponent c : children) total += c.getDuration();
-        return total;
-    }
+    public String getName() { return name; } // Повертає назву групи
 
-    @Override
-    public int getFilmCount() {
-        int total = 0;
-        for (FestivalComponent c : children) total += c.getFilmCount();
-        return total;
-    }
+    public void add(FestivalComponent component) { // Додати дитину
+        children.add(component); // Додавання в список
+    } // Кінець методу
 
-    @Override
-    public void display(String prefix) {
-        System.out.println(prefix + "+ [Група] " + name + " (Всього: " + getDuration() + " хв)");
-        for (FestivalComponent c : children) {
-            c.display(prefix + "   ");
-        }
-    }
-}
+    @Override // Перевизначення
+    public int getDuration() { // Тривалість групи
+        int total = 0; // Сума
+        for (FestivalComponent child : children) { // Цикл по дітях
+            total += child.getDuration(); // Рекурсія
+        } // Кінець циклу
+        return total; // Повертає суму
+    } // Кінець методу
+
+    @Override // Перевизначення
+    public int getFilmCount() { // Кількість фільмів
+        int total = 0; // Сума
+        for (FestivalComponent child : children) { // Цикл
+            total += child.getFilmCount(); // Рекурсія
+        } // Кінець циклу
+        return total; // Повертає суму
+    } // Кінець методу
+} // Кінець класу
+
 
 // =========================================================================
 // КЛАСИ ДЛЯ ЗАВДАННЯ 2 (Flyweight)
 // =========================================================================
-// Легковаговик: зберігає спільні дані
-@SuppressWarnings("all")
-class SeatCategory {
-    private final String name;
-    private final double price;
 
-    public SeatCategory(String name, double price) {
-        this.name = name;
-        this.price = price;
-        System.out.println("  [Factory] Створено НОВУ категорію місць: " + name);
-    }
+record SeatCategory(String name, double price) { // Легковаговик (спільний стан)
 
-    public String getName() { return name; }
-    public double getPrice() { return price; }
-}
+    public SeatCategory { // Конструктор запису
+        System.out.println("  [Factory] Створено: " + name); // Лог створення
+    } // Кінець конструктора
 
-// Фабрика легковаговиків з кешем
-@SuppressWarnings("all")
-class SeatCategoryFactory {
-    private final Map<String, SeatCategory> cache = new HashMap<>();
+    public String getName() { return name; } // Геттер
+    public double getPrice() { return price; } // Повертає ціну категорії
+} // Кінець класу
 
-    public SeatCategory getCategory(String name) {
-        if (!cache.containsKey(name)) {
-            double price = switch (name) {
-                case "VIP" -> 300.0;
-                case "Comfort" -> 200.0;
-                default -> 120.0;
-            };
-            cache.put(name, new SeatCategory(name, price));
-        }
-        return cache.get(name);
-    }
+class SeatCategoryFactory { // Фабрика з кешем
+    private final Map<String, SeatCategory> cache = new HashMap<>(); // Кеш
 
-    public int getCategoryCount() {
-        return cache.size();
-    }
-}
+    public SeatCategory getCategory(String name) { // Отримати категорію
+        if (!cache.containsKey(name)) { // Якщо немає в кеші
+            cache.put(name, new SeatCategory(name, 100.0)); // Створити і зберегти
+        } // Кінець if
+        return cache.get(name); // Повернути з кешу
+    } // Кінець методу
 
-// Звичайний об'єкт, який містить лише унікальні дані та посилання на легковаговика
-@SuppressWarnings("all")
-class Seat {
-    private final int row;
-    private final int number;
-    private final boolean isSold;
-    private final SeatCategory category;
+    public int getCategoryCount() { return cache.size(); } // Кількість у кеші
+} // Кінець класу
 
-    public Seat(int row, int number, boolean isSold, SeatCategory category) {
-        this.row = row;
-        this.number = number;
-        this.isSold = isSold;
-        this.category = category;
-    }
+record Seat(int row, int number, boolean sold, SeatCategory category) { // Контекст (унікальні дані)
 
-    public SeatCategory getCategory() { return category; }
+    public int getRow() { return row; } // Повертає ряд
+    public int getNumber() { return number; } // Повертає номер місця
+    public boolean isSold() { return sold; } // Повертає статус продажу
+    public SeatCategory getCategory() { return category; } // Геттер
+} // Кінець класу
 
-    @Override
-    public String toString() {
-        return "Ряд " + row + ", Місце " + number + " (Категорія: " + category.getName() + ", " + category.getPrice() + " грн)";
-    }
-}
 
 // =========================================================================
 // КЛАСИ ДЛЯ ЗАВДАННЯ 3 (Bridge)
 // =========================================================================
-// Implementor (Носій)
-@SuppressWarnings("all")
-interface AdMedium {
-    void showAd(String adContent);
-}
 
-@SuppressWarnings("all") class HallScreen implements AdMedium {
-    @Override public void showAd(String content) { System.out.println("  [Екран зали] Відтворення: " + content); }
-}
-@SuppressWarnings("all") class LobbyScreens implements AdMedium {
-    @Override public void showAd(String content) { System.out.println("  [Екрани у фоє] Відтворення: " + content); }
-}
-@SuppressWarnings("all") class MobileApp implements AdMedium {
-    @Override public void showAd(String content) { System.out.println("  [Мобільний застосунок] Показ банера: " + content); }
-}
-@SuppressWarnings("all") class LedFacade implements AdMedium {
-    @Override public void showAd(String content) { System.out.println("  [LED-Фасад] Яскрава трансляція: " + content); }
-}
+interface AdMedium { // Інтерфейс пристрою (Implementor)
+    void showAd(String adContent); // Показати рекламу
+} // Кінець інтерфейсу
 
-// Abstraction (Вид реклами)
-@SuppressWarnings("all")
-abstract class Ad {
-    protected final AdMedium medium;
-    protected final String content;
+class HallScreen implements AdMedium { // Екран у залі
+    @Override // Перевизначення
+    public void showAd(String content) { // Реалізація
+        System.out.println("  [Екран зали] Відтворення: " + content); // Лог
+    } // Кінець методу
+} // Кінець класу
 
-    public Ad(String content, AdMedium medium) {
-        this.content = content;
-        this.medium = medium;
-    }
+class MobileApp implements AdMedium { // Мобільний додаток
+    @Override // Перевизначення
+    public void showAd(String content) { // Реалізація
+        System.out.println("  [Застосунок] Банер: " + content); // Лог
+    } // Кінець методу
+} // Кінець класу
 
-    public abstract void play();
-}
+abstract class Ad { // Абстракція (Abstraction)
+    protected final AdMedium medium; // Міст до пристрою
+    protected final String content; // Текст реклами
 
-@SuppressWarnings("all") class TrailerAd extends Ad {
-    public TrailerAd(String content, AdMedium medium) { super(content, medium); }
-    @Override public void play() { medium.showAd("[Трейлер] " + content); }
-}
+    public Ad(String content, AdMedium medium) { // Конструктор
+        this.content = content; // Ініціалізація
+        this.medium = medium; // Ініціалізація
+    } // Кінець конструктора
 
-@SuppressWarnings("all") class PartnerAd extends Ad {
-    public PartnerAd(String content, AdMedium medium) { super(content, medium); }
-    @Override public void play() { medium.showAd("[Реклама партнера] " + content); }
-}
+    public abstract void play(); // Абстрактний метод
+} // Кінець класу
 
-@SuppressWarnings("all") class SocialAd extends Ad {
-    public SocialAd(String content, AdMedium medium) { super(content, medium); }
-    @Override public void play() { medium.showAd("[Соціальна реклама] " + content); }
-}
+class TrailerAd extends Ad { // Трейлер (Refined Abstraction)
+    public TrailerAd(String content, AdMedium medium) { // Конструктор
+        super(content, medium); // Виклик батьківського
+    } // Кінець конструктора
+
+    @Override // Перевизначення
+    public void play() { // Реалізація
+        medium.showAd("[Трейлер] " + content); // Делегування
+    } // Кінець методу
+} // Кінець класу
+
+class SocialAd extends Ad { // Соціальна реклама
+    public SocialAd(String content, AdMedium medium) { // Конструктор
+        super(content, medium); // Виклик батьківського
+    } // Кінець конструктора
+
+    @Override // Перевизначення
+    public void play() { // Реалізація
+        medium.showAd("[Соц. реклама] " + content); // Делегування
+    } // Кінець методу
+} // Кінець класу

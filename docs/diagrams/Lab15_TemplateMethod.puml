@@ -1,0 +1,20 @@
+@startuml
+abstract class SessionCloser {
+  + final void closeSession()
+  # abstract void specificCleanup()
+  # void turnOnLights()
+  # void releaseViewers()
+  # void checkHall()
+  # void clean()
+  # void prepareNext()
+  # void generateReport()
+}
+class Close2D extends SessionCloser
+class Close3D extends SessionCloser
+class CloseVip extends SessionCloser
+
+SessionCloser <|-- Close2D
+SessionCloser <|-- Close3D
+SessionCloser <|-- CloseVip
+note right of SessionCloser : Abstract Class (Template)
+@enduml

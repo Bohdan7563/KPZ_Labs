@@ -1,0 +1,22 @@
+@startuml
+interface OrderState {
+  + void next(OrderContext ctx)
+  + void cancel(OrderContext ctx)
+  + void enterHall(OrderContext ctx)
+}
+class CartState implements OrderState
+class BookedState implements OrderState
+class PaidState implements OrderState
+class CancelledState implements OrderState
+
+class OrderContext {
+  - OrderState state
+  + void setState(OrderState s)
+  + void next()
+  + void cancel()
+  + void enterHall()
+}
+OrderContext o--> OrderState
+note right of OrderState : State Interface
+note right of OrderContext : Context
+@enduml

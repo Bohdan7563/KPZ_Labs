@@ -1,0 +1,18 @@
+@startuml
+interface PricingStrategy {
+  + double calculate(double basePrice, int occupancy)
+}
+class StandardPricing implements PricingStrategy
+class DynamicPricing implements PricingStrategy
+class CorporatePricing implements PricingStrategy
+class PremierePricing implements PricingStrategy
+
+class TicketSession {
+  - PricingStrategy strategy
+  + void setStrategy(PricingStrategy s)
+  + double getPrice(double basePrice, int occupancy)
+}
+TicketSession o--> PricingStrategy
+note right of PricingStrategy : Strategy Interface
+note right of TicketSession : Context
+@enduml

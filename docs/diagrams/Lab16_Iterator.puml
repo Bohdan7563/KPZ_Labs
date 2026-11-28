@@ -1,0 +1,22 @@
+@startuml
+interface SessionIterator {
+  + boolean hasNext()
+  + CinemaSession next()
+}
+class ScheduleCollection {
+  - List<CinemaSession> sessions
+  + SessionIterator createChronologicalIterator()
+  + SessionIterator createMovieIterator(String title)
+  + SessionIterator createAvailableSeatsIterator()
+}
+class ChronologicalIterator implements SessionIterator
+class MovieIterator implements SessionIterator
+class AvailableSeatsIterator implements SessionIterator
+
+ScheduleCollection ..> SessionIterator : creates
+SessionIterator <|.. ChronologicalIterator
+SessionIterator <|.. MovieIterator
+SessionIterator <|.. AvailableSeatsIterator
+note right of ScheduleCollection : Aggregate
+note right of SessionIterator : Iterator
+@enduml

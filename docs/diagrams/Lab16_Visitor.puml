@@ -1,0 +1,24 @@
+@startuml
+interface OrderItem {
+  + void accept(OrderVisitor v)
+  + double getPrice()
+}
+class TicketItem implements OrderItem
+class SnackItem implements OrderItem
+
+interface OrderVisitor {
+  + void visit(TicketItem t)
+  + void visit(SnackItem s)
+}
+class VatCalculatorVisitor implements OrderVisitor
+class BonusCalculatorVisitor implements OrderVisitor
+
+OrderItem <|.. TicketItem
+OrderItem <|.. SnackItem
+TicketItem ..> OrderVisitor : accepts
+SnackItem ..> OrderVisitor : accepts
+OrderVisitor <|.. VatCalculatorVisitor
+OrderVisitor <|.. BonusCalculatorVisitor
+note right of OrderItem : Element
+note right of OrderVisitor : Visitor
+@enduml

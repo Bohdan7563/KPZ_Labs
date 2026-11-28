@@ -1,0 +1,25 @@
+@startuml
+class HallSettings {
+  - int volume
+  - int brightness
+  + Memento save()
+  + void restore(Memento m)
+}
+class Memento {
+  - int volume
+  - int brightness
+  + int getVolume()
+  + int getBrightness()
+}
+class SettingsHistory {
+  - Map<String, Memento> history
+  + void save(String name, Memento m)
+  + Memento get(String name)
+}
+
+HallSettings ..> Memento : creates
+SettingsHistory o--> Memento : stores
+note right of HallSettings : Originator
+note right of Memento : Memento
+note right of SettingsHistory : Caretaker
+@enduml
